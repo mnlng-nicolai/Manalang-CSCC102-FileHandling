@@ -1,0 +1,70 @@
+#1.2 Grade Calculator Lab Activity
+def average(a, b, c):
+    """ return the mean of three scores."""
+    return (a + b + c) / 3
+
+def letter_grade(avg):
+    """ return the letter grade based on the average score."""
+    if avg >= 90:
+        return "A"
+    elif avg >= 80:
+        return "B"
+    elif avg >= 70:
+        return "C"
+    elif avg >= 60:
+        return "D"
+    else:
+        return "F"
+def add_bonus(score, bonus=2.0):
+    """ return the score after adding bonus points."""
+    return min(score + bonus, 100)
+
+
+def lowest_highest(a, b, c):
+    """ return the lowest and highest scores."""
+    return min(a, b, c), max(a, b, c)
+
+def main():
+    while True:
+        # --- input with validation ---
+        while True:
+            try:
+                a = int(input("Enter the first score: "))
+                b = int(input("Enter the second score: "))
+                c = int(input("Enter the third score: "))
+                if a < 70 or a > 100 or b < 70 or b > 100 or c < 70 or c > 100:
+                    print("Please enter scores between 70 and 100.")
+                    continue
+                break
+            except ValueError:
+                print("Invalid input. Please enter a valid integer.")
+
+        # --- results ---
+        avg = average(a, b, c)
+        print(f"Average score : {avg:.2f}")
+        print(f"Grade : {letter_grade(avg)}")
+
+        curved = add_bonus(avg)  # bonus = 2.0
+        print(f"Curved : {curved:.2f} ({letter_grade(curved)})")
+
+        extra = add_bonus(avg, 5.0)  # bonus = 5.0
+        print(f"Bonus : {extra:.2f} ({letter_grade(extra)})")
+
+        low, high = lowest_highest(a, b, c)
+        print(f"Range : {low:.2f} to {high:.2f}")
+
+        # --- continue or not ---
+        while True:
+            again = input("\nDo you want to continue? (yes/no): ").strip().lower()
+            if again in ("yes", "no"):
+                break
+            print("Please enter 'yes' or 'no'.")
+
+        if again == "no":
+            print("="*50)
+            print("Goodbye!")
+            break
+
+
+if __name__ == "__main__":
+    main()
